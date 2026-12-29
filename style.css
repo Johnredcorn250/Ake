@@ -1,0 +1,50 @@
+@font-face{font-family:"Yeseva One";src:url(font.woff2) format("woff2");font-display:swap}
+:root{--ground:#f5b5c1;--leaf:#1d4a35;--cream:#fff4e4;--red:#cf2138}
+*{box-sizing:border-box}
+html{background:var(--ground);overflow-x:clip}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--ground);color:var(--leaf);font:17px/1.4 "Yeseva One",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* --b is the bouquet's width; everything inside is sized from it */
+#bouquet{--b:min(100vw,calc(100svh / var(--tall,1.9)),640px);position:relative;width:var(--b);height:calc(var(--b)*var(--tall,1.9))}
+#back,#front{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#front,#words,#budnote{pointer-events:none}
+
+#words{position:absolute;left:50%;top:var(--cy);width:calc(var(--b)*.44);margin:0;transform:translate(-50%,-50%);text-align:center;text-wrap:balance;color:var(--cream);font-weight:400;font-size:calc(var(--b)*.08);line-height:1.08;transition:opacity .4s}
+.closed #words{width:calc(var(--b)*.62);font-size:calc(var(--b)*.077);line-height:1.12;top:calc(var(--cy) - var(--b)*.04)}
+#words.swap{opacity:0}
+#open{z-index:2;position:absolute;left:50%;top:calc(var(--cy) + var(--b)*.23);transform:translate(-50%,-50%);min-height:48px;padding:10px 30px;border-radius:30px;background:var(--cream);color:var(--red);font-size:20px;transition:opacity .3s}
+main:not(.closed) #open{z-index:2;opacity:0;visibility:hidden}
+
+.flower,.bud{position:absolute;padding:0;background:none;transform:translate(-50%,-50%)}
+.flower{width:calc(var(--b)*var(--d));height:calc(var(--b)*var(--d));transform:translate(-50%,-50%) rotate(0) scale(1);transition:transform .9s cubic-bezier(.2,1.35,.4,1) var(--wait)}
+.closed .flower{transform:translate(-50%,-50%) rotate(-70deg) scale(0);visibility:hidden}
+.flower i{position:absolute;inset:0;clip-path:var(--shape)}
+.flower .shade{background:#12301f;transform:translate(2.5%,4%) rotate(var(--half))}
+.flower .outer{background:var(--c2);transform:rotate(var(--half))}
+.flower .inner{background:var(--c1);inset:3.5%}
+.flower .face{inset:8.500%;background:#111}
+.flower img,.flower video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flower video{opacity:0}.flower video.live{opacity:1}
+.bud{width:calc(var(--b)*.105);height:calc(var(--b)*.17);transform:translate(-50%,-50%) rotate(var(--r))}
+.bud svg{width:100%;height:100%;overflow:visible}
+.tight{transition:opacity .35s var(--wait);pointer-events:none}
+main:not(.closed) .tight{opacity:0}
+
+#budnote{position:absolute;left:50%;top:calc(var(--cy) + var(--b)*.55);width:calc(var(--b)*.4);transform:translate(-50%,-50%);margin:0;text-align:center;color:var(--red);font-size:calc(var(--b)*.042);line-height:1.2;opacity:0;transition:opacity .3s}
+#budnote.show{opacity:1}
+
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:64px 16px 16px;border:0;background:var(--leaf);color:var(--cream)}
+dialog[open]{display:flex;flex-direction:column;align-items:center;gap:14px}
+#media{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+#media>*{max-width:100%;max-height:100%;min-height:0;border-radius:18px;display:block}
+#media video{width:100%;height:100%;object-fit:contain}
+#note{margin:0;max-width:32ch;text-align:center;font-size:21px}#note:empty{display:none}
+nav{display:flex;gap:28px}
+dialog button{width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+dialog button svg{width:24px;height:24px;fill:none;stroke:var(--red);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+#close{position:absolute;top:10px;right:12px;width:46px;height:46px}
+#sound .off,#sound.muted .on{display:none}#sound.muted .off{display:block}
+#sound[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
